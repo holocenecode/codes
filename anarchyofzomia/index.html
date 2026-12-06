@@ -1344,7 +1344,7 @@ html.home .dock,html.home footer,html.home .mastcollapse{display:none !important
 
     <div class="box c12">
       <h3>Keep Your Anarchist <span class="sp"></span>
-        <button type="button" class="btn go" id="copyCode">Copy code</button><button type="button" class="btn" id="loadCode">Load code</button>
+        <button type="button" class="btn go" id="copyCode">Copy code</button><button type="button" class="btn go" id="copyLink">Copy Discord link</button><button type="button" class="btn" id="loadCode">Load code</button>
         <button type="button" class="btn" id="loadExample">Load the example</button><button type="button" class="btn warn" id="startFresh">Start fresh</button></h3>
       <textarea id="codeBox" spellcheck="false" aria-label="Anarchist code" placeholder="This page remembers your Anarchist in this browser. To move them to a second device, press Copy code, paste the code here on that device, and press Load code." style="min-height:64px"></textarea>
       <p class="note" id="codeMsg" role="status" aria-live="polite"></p>
@@ -1451,6 +1451,15 @@ const example = () => Object.assign(blank(), {name:'Naw Mai',player:'Example',an
   background:'A boundary walker from a terrace village on the corridor route. The council paid for her schooling in the valley, and she came home to find the surveyors already at the spring.',
   slots:TECHS.filter(t=>t.mc<=3 && t.mr<=2).filter((t,i,a)=>a.findIndex(x=>x.ty===t.ty && x.ab===t.ab)===i).slice(0,6).map(t=>t.k),example:true});
 let S = blank();
+/* A Discord link carries the sheet as base64url, which survives any chat app untouched. */
+function sheetLink(){ const o = Object.assign({}, S); delete o.portrait; delete o.example;
+  const b = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin + location.pathname + '#a=' + b; }
+function fromLink(){ const m = /[#&]a=([A-Za-z0-9_-]+)/.exec(location.hash); if(!m) return;
+  try{ let b = m[1].replace(/-/g,'+').replace(/_/g,'/'); while(b.length % 4) b += '=';
+    const o = JSON.parse(decodeURIComponent(escape(atob(b)))); if(!o || !Array.isArray(o.slots)) throw 0;
+    const keep = S.name === o.name ? S.portrait : ''; S = Object.assign(blank(), o, {portrait: keep}); save();
+    history.replaceState(null, '', location.pathname); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function load(){ try{ const t = localStorage.getItem(KEY); if(t){ const o = JSON.parse(t); if(o && Array.isArray(o.slots)) S = Object.assign(blank(), o); } }catch(e){} }
 
@@ -1803,6 +1812,9 @@ function setupSheet(){
     if(b.id==='portraitClear'){ S.portrait = ''; save(); renderSheet(); }
     if(b.id==='shortRest'){ S.dmgB = Math.floor(S.dmgB/2); S.dmgM = Math.floor(S.dmgM/2); S.ap = Math.max(S.ap, Math.min(6, S.ap+3)); save(); renderAll(); }
     if(b.id==='fullRest'){ S.dmgB = 0; S.dmgM = 0; S.ap = Math.max(S.ap, 6); S.acB = 0; S.acM = 0; save(); renderAll(); }
+    if(b.id==='copyLink'){ const link = sheetLink(); $('codeBox').value = link;
+      const done = ok => { $('codeMsg').textContent = ok ? 'Link copied. In Discord, type /import and paste it into the code box. Opening the link also loads this Anarchist on any device.' : 'Select the link in the box and copy it by hand.'; };
+      try{ navigator.clipboard.writeText(link).then(()=>done(true), ()=>{ $('codeBox').select(); done(false); }); }catch(err){ $('codeBox').select(); done(false); } }
     if(b.id==='copyCode'){ const code = JSON.stringify(S); $('codeBox').value = code;
       const done = ok => { $('codeMsg').textContent = ok ? 'Code copied. Paste it on your second device and press Load code.' : 'Select the code in the box and copy it by hand.'; };
       try{ navigator.clipboard.writeText(code).then(()=>done(true), ()=>{ $('codeBox').select(); done(false); }); }catch(err){ $('codeBox').select(); done(false); } }
@@ -2176,7 +2188,7 @@ window.addEventListener('resize', ()=>{ clearTimeout(fitT); fitT = setTimeout(()
 function renderAll(){ renderSheet(); renderMap(); renderCodex(); }
 document.querySelector('.tabs').addEventListener('click', e=>{ const b = e.target.closest('.tab'); if(b) go(b.dataset.tab); });
 window.addEventListener('hashchange', ()=>go(location.hash.slice(1), true));
-setupTheme(); load(); tidy(); buildMap(); setupMap(); setupSheet(); setupLab(); setupWorld(); setupCodex(); setupGuide(); renderAll();
+setupTheme(); load(); fromLink(); tidy(); buildMap(); setupMap(); setupSheet(); setupLab(); setupWorld(); setupCodex(); setupGuide(); renderAll();
 go(location.hash.slice(1), true);
 $('collapseAll').addEventListener('click', ()=>{ hidePop(); go(''); try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
 </script>
