@@ -1310,7 +1310,7 @@ html.home .dock,html.home footer,html.home .mastcollapse{display:none !important
 <div class="sheetlay">
   <div class="sheet">
     <div class="box c12">
-      <h3>Anarchist Record <span class="sp"></span><span class="note" id="exampleNote" style="margin:0"></span><span class="note" id="dlMsg" role="status" style="margin:0"></span><button type="button" class="btn go" id="dlSheet">Download sheet</button></h3>
+      <h3>Anarchist Record <span class="sp"></span><span class="note" id="exampleNote" style="margin:0"></span><span class="note" id="dlMsg" role="status" style="margin:0"></span><button type="button" class="btn" id="randomSheet" style="margin-right:8px">Random Anarchist</button><button type="button" class="btn go" id="dlSheet">Download sheet</button></h3>
       <div class="ident">
         <div>
           <button type="button" class="portrait" id="portrait" aria-label="Upload a portrait"></button>
@@ -1345,7 +1345,7 @@ html.home .dock,html.home footer,html.home .mastcollapse{display:none !important
     <div class="box c12">
       <h3>Keep Your Anarchist <span class="sp"></span>
         <button type="button" class="btn go" id="copyCode">Copy code</button><button type="button" class="btn go" id="copyLink">Copy Discord link</button><button type="button" class="btn" id="loadCode">Load code</button>
-        <button type="button" class="btn" id="loadExample">Load the example</button><button type="button" class="btn go" id="randomSheet">Random Anarchist</button><button type="button" class="btn warn" id="startFresh">Start fresh</button></h3>
+        <button type="button" class="btn" id="loadExample">Load the example</button><button type="button" class="btn warn" id="startFresh">Start fresh</button></h3>
       <textarea id="codeBox" spellcheck="false" aria-label="Anarchist code" placeholder="This page remembers your Anarchist in this browser. To move them to a second device, press Copy code, paste the code here on that device, and press Load code." style="min-height:64px"></textarea>
       <p class="note" id="codeMsg" role="status" aria-live="polite"></p>
     </div>
@@ -1842,7 +1842,7 @@ function setupSheet(){
         S = Object.assign(blank(), o); tidy(); save(); sel = null; renderAll(); $('codeMsg').textContent = 'Loaded '+(S.name||'your Anarchist')+'.'; }
       catch(err){ $('codeMsg').textContent = 'That code failed to load. Paste the whole code, from the first brace to the last.'; } }
     if(b.id==='randomSheet'){ S = randomAnarchist(); tidy(); save(); sel = null; renderAll();
-      $('codeMsg').textContent = 'Rolled '+S.name+' ("'+S.zombat+'"), a '+S.role+' of '+AN[S.anarchon][0]+'. Press again for another, or Copy Discord link to test it in the bot.'; }
+      $('dlMsg').textContent = ''; }
     if(b.id==='loadExample'){ S = example(); tidy(); save(); sel = null; renderAll(); }
     if(b.id==='startFresh'){ S = blank(); tidy(); save(); sel = null; renderAll(); $('codeMsg').textContent = 'A blank Anarchist is ready. Place 5 ability points, then fill your Technique Slots.'; } });
   document.addEventListener('click', e=>{ if(!e.target.closest('#pop')) hidePop(); });
