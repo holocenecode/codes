@@ -1345,7 +1345,7 @@ html.home .dock,html.home footer,html.home .mastcollapse{display:none !important
     <div class="box c12">
       <h3>Keep Your Anarchist <span class="sp"></span>
         <button type="button" class="btn go" id="copyCode">Copy code</button><button type="button" class="btn go" id="copyLink">Copy Discord link</button><button type="button" class="btn" id="loadCode">Load code</button>
-        <button type="button" class="btn" id="loadExample">Load the example</button><button type="button" class="btn warn" id="startFresh">Start fresh</button></h3>
+        <button type="button" class="btn" id="loadExample">Load the example</button><button type="button" class="btn go" id="randomSheet">Random Anarchist</button><button type="button" class="btn warn" id="startFresh">Start fresh</button></h3>
       <textarea id="codeBox" spellcheck="false" aria-label="Anarchist code" placeholder="This page remembers your Anarchist in this browser. To move them to a second device, press Copy code, paste the code here on that device, and press Load code." style="min-height:64px"></textarea>
       <p class="note" id="codeMsg" role="status" aria-live="polite"></p>
     </div>
@@ -1447,6 +1447,26 @@ const $ = id => document.getElementById(id);
 /* ---------------- state ---------------- */
 const KEY = 'anarchy-sheet-v5';
 const blank = () => ({name:'',zombat:'',player:'',anarchon:'',src1:'',src2:'',role:'',title:'',background:'',portrait:'',level:1,body:0,mind:0,dmgB:0,dmgM:0,ap:6,acB:0,acM:0,slots:[],example:false});
+/* Random Anarchist: a legal Level 1 build for quick testing. */
+function randomAnarchist(){
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+  const shuffle = a => a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const SYL = ['Naw','Mai','Lung','Zal','Tlang','Kawng','Rua','Van','Lui','Ram','Thli','Sang','Mei','Hkam','Dau','Seng','Ying','Pha','Khun','Ngun'];
+  const cap = w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  const word = () => cap(pick(SYL) + (Math.random() < .5 ? pick(SYL).toLowerCase() : ''));
+  const Z1 = ['Ember','Ridge','Silk','Flood','Static','Lantern','Terrace','Rail','Kite','Copper','Monsoon','Hollow','Signal','Ash','Moss'];
+  const Z2 = ['Fang','Wall','Thread','Bell','Spark','Root','Drift','Echo','Gate','Knot','Shard','Crown','Veil','Hook','Tide'];
+  const BG = ['A courier who knows every switchback between the rail towns.','A clinic tech who rewires terrace current at night.','A tea picker who walked out on a plantation contract.','A schoolteacher who keeps the village map nobody signed.','A Zombat regular from the Tlangring terraces.','A trader who carries salt up and rumours down.'];
+  const doms = shuffle(Object.keys(AN)).slice(0,3);
+  const body = 1 + Math.floor(Math.random()*4), mind = 5 - body;
+  const ok = TECHS.filter(t => doms.includes(t.an) && body >= t.mc && mind >= t.mr);
+  const slots = [];
+  ['Break','Mend','Guard'].forEach(ty => { const c = shuffle(ok.filter(t => t.ty === ty)); if(c.length) slots.push(c[0].k); });
+  shuffle(ok).forEach(t => { if(slots.length < 6 && !slots.includes(t.k)) slots.push(t.k); });
+  return Object.assign(blank(), {name: word() + ' ' + word(), zombat: pick(Z1) + ' ' + pick(Z2), player: 'Random',
+    anarchon: doms[0], src1: doms[1], src2: doms[2], role: pick(['Striker','Warden','Mender','Saboteur']),
+    background: pick(BG), level: 1, body, mind, slots: shuffle(slots), example: false});
+}
 const example = () => Object.assign(blank(), {name:'Naw Mai',player:'Example',anarchon:'Ramkeep',src1:'Tlanghaven',src2:'Lungscript',role:'Warden',level:1,body:3,mind:2,
   background:'A boundary walker from a terrace village on the corridor route. The council paid for her schooling in the valley, and she came home to find the surveyors already at the spring.',
   slots:TECHS.filter(t=>t.mc<=3 && t.mr<=2).filter((t,i,a)=>a.findIndex(x=>x.ty===t.ty && x.ab===t.ab)===i).slice(0,6).map(t=>t.k),example:true});
@@ -1821,6 +1841,8 @@ function setupSheet(){
     if(b.id==='loadCode'){ try{ const o = JSON.parse($('codeBox').value); if(!o || !Array.isArray(o.slots)) throw 0;
         S = Object.assign(blank(), o); tidy(); save(); sel = null; renderAll(); $('codeMsg').textContent = 'Loaded '+(S.name||'your Anarchist')+'.'; }
       catch(err){ $('codeMsg').textContent = 'That code failed to load. Paste the whole code, from the first brace to the last.'; } }
+    if(b.id==='randomSheet'){ S = randomAnarchist(); tidy(); save(); sel = null; renderAll();
+      $('codeMsg').textContent = 'Rolled '+S.name+' ("'+S.zombat+'"), a '+S.role+' of '+AN[S.anarchon][0]+'. Press again for another, or Copy Discord link to test it in the bot.'; }
     if(b.id==='loadExample'){ S = example(); tidy(); save(); sel = null; renderAll(); }
     if(b.id==='startFresh'){ S = blank(); tidy(); save(); sel = null; renderAll(); $('codeMsg').textContent = 'A blank Anarchist is ready. Place 5 ability points, then fill your Technique Slots.'; } });
   document.addEventListener('click', e=>{ if(!e.target.closest('#pop')) hidePop(); });
