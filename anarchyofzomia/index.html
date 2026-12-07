@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="intro-on" data-theme="grunge">
+<html lang="en" class="intro-on spread" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1007,6 +1007,143 @@ html.home .dock,html.home footer,html.home .mastcollapse{display:none !important
 @media (max-width:1000px){ html.home .mast svg{height:clamp(260px, calc(100vh - 330px), 620px)} }
 @media (max-width:620px){ .mastcollapse{right:10px;bottom:10px;padding:9px 10px} .mastcollapse span{display:none} }
 @media (prefers-reduced-motion: reduce){ .mast svg,.mast h1{transition:none} }
+
+/* =====================================================================
+   SPREAD THEMES: Dark and Light, after the Zomiapedia spreads.
+   Flat coloured frames, sunburst corners, numbered stations on a line,
+   News Cycle throughout, justified text. html.spread carries the layout;
+   data-theme carries the colours.
+   ===================================================================== */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --sp-bgA:#050d24; --sp-bgB:#04142a; --sp-bgC:#03221a; --sp-dot:rgba(255,255,255,.045); --sp-streak:rgba(243,234,216,.05);
+  --paper:#071228; --void:#050d24; --panel:rgba(4,12,30,.86); --panel2:#0a1838; --card:#06112a; --well:#030a1c;
+  --k:#000; --ink:#f3ead8; --dim:#a3b2ca; --line:#22345a; --on:#071026;
+  --mag:#ff2a55; --cyan:#19d3f5; --yel:#ffe066; --acid:#1fe37c; --orng:#ff8a2a; --vio:#a46bff; --red:#ff4d4d; --blue:#4c7dff; --mint:#b6ff3b; --peach:#ffb38a; --lime:#c8ff5a;
+  --sp-shadow:#ff2a55; --sp-title:#f3ead8;
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --sp-bgA:#f6f0e0; --sp-bgB:#eef1e4; --sp-bgC:#e2ede3; --sp-dot:rgba(13,27,58,.07); --sp-streak:rgba(13,27,58,.05);
+  --paper:#fbf7ec; --void:#f6f0e0; --panel:rgba(255,252,243,.94); --panel2:#f1ead8; --card:#fffdf6; --well:#efe7d4;
+  --k:#0d1b3a; --ink:#0d1b3a; --dim:#4d5b74; --line:#cdbfa2; --on:#fffdf6;
+  --mag:#d81e4a; --cyan:#0a86a8; --yel:#c99a00; --acid:#13935a; --orng:#d4610f; --vio:#6b3fd6; --red:#c62828; --blue:#1d4ed8; --mint:#6c9a00; --peach:#c2552b; --lime:#5f8f00;
+  --sp-shadow:#d81e4a; --sp-title:#0d1b3a;
+}
+html.spread{ --display:'News Cycle','Arial Narrow',sans-serif; --font:'News Cycle','Arial Narrow',sans-serif; }
+html.spread,html.spread body{
+  background-color:var(--sp-bgA);
+  background-image:radial-gradient(var(--sp-dot) 1px, transparent 1.4px), linear-gradient(135deg, var(--sp-bgA) 0%, var(--sp-bgB) 55%, var(--sp-bgC) 100%);
+  background-size:10px 10px, 100% 100%; background-attachment:fixed;
+}
+html.spread body{ font-family:var(--font); color:var(--ink); }
+html.spread .bg svg{ display:none !important; }
+html.spread .bg{ background:repeating-linear-gradient(-62deg, transparent 0 120px, var(--sp-streak) 120px 122px, transparent 122px 260px); }
+
+/* ---------- masthead ---------- */
+.mspread,.mburst{ display:none; }
+html.spread .mast{ background:transparent !important; border:0; box-shadow:none !important; overflow:clip; overflow-clip-margin:0; min-height:0; padding:18px 4px 6px; }
+html.spread .mast .th-pop, html.spread .mast .th-grunge, html.spread .mast .th-ink, html.spread .mast .mast-text{ display:none !important; }
+html.spread .mspread{ display:block; position:relative; z-index:2; max-width:min(980px, 72%); }
+html.spread .mburst{ display:block; position:absolute; right:-150px; top:-170px; width:min(400px, 36vw); height:auto; z-index:0; pointer-events:none; }
+.mkick{ margin:0 0 10px; font-weight:700; font-size:clamp(11px, .5vw + 8px, 15px); letter-spacing:.24em; text-transform:uppercase; color:var(--ink); }
+.mtitle{ margin:0; font-family:var(--display); font-weight:700; font-size:clamp(40px, 6.2vw, 92px); line-height:.92; letter-spacing:-.01em; color:var(--sp-title); text-shadow:4px 4px 0 var(--sp-shadow); text-transform:uppercase; }
+.mtitle span{ white-space:nowrap; }
+.mdef{ margin:14px 0 0; font-size:clamp(15px, .55vw + 12px, 21px); line-height:1.45; color:var(--ink); text-align:justify; hyphens:auto; }
+.mdef b{ font-weight:700; } .mdef i{ color:var(--dim); }
+.mlegend{ display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:16px; font-size:14px; color:var(--dim); }
+.mlegend span{ display:inline-flex; align-items:center; gap:9px; }
+.mlegend span::before{ content:""; width:34px; height:9px; border-radius:5px; background:var(--c); }
+.mlegend b{ color:var(--ink); font-weight:700; }
+html.spread .themesw{ top:6px; right:4px; transform:none; border:0; box-shadow:none; gap:8px; z-index:4; }
+html.spread .themesw button{ font-family:var(--font); font-weight:700; font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:6px 13px; background:var(--sp-bgA); color:var(--ink); border:2px solid var(--ink); }
+html.spread .themesw button[aria-pressed="true"]{ background:var(--ink); color:var(--sp-bgA); }
+html.spread .mastcollapse{ right:4px; bottom:6px; top:auto; background:var(--sp-bgA); z-index:4; }
+
+/* ---------- tabs: five stations on one line ---------- */
+html.spread .tabs{ position:relative; counter-reset:st; gap:18px; margin:30px 0 26px; padding-top:30px; }
+html.spread .tabs::before{ content:""; position:absolute; left:-10px; right:-10px; top:0; height:10px; border-radius:6px; background:linear-gradient(90deg, #ff2a55 0 20%, #ff8a2a 20% 40%, #1fe37c 40% 60%, #ffe066 60% 80%, #19d3f5 80% 100%); }
+html.spread .tab{ counter-increment:st; position:relative; background:var(--panel); border:2.5px solid var(--tc); color:var(--ink); box-shadow:none !important; clip-path:none !important;
+  font-family:var(--font); font-weight:700; font-size:clamp(13px, .6vw + 7px, 17px); letter-spacing:.06em; text-transform:uppercase; padding:12px 10px 11px; }
+html.spread .tab::before{ content:"0" counter(st); position:absolute; left:50%; top:-37px; transform:translateX(-50%); width:30px; height:30px; border-radius:50%;
+  background:var(--sp-bgA); border:4px solid var(--ink) !important; border-radius:50% !important; color:var(--ink); font-size:13px; line-height:22px; text-align:center; letter-spacing:0; box-shadow:none !important; clip-path:none !important; }
+html.spread .tab:nth-child(1){ --tc:#ff2a55; } html.spread .tab:nth-child(2){ --tc:#ff8a2a; } html.spread .tab:nth-child(3){ --tc:#1fe37c; }
+html.spread .tab:nth-child(4){ --tc:#ffe066; } html.spread .tab:nth-child(5){ --tc:#19d3f5; }
+html.spread .tab:hover{ transform:translateY(-2px); }
+html.spread .tab[aria-selected="true"]{ background:var(--tc); color:#071026; }
+:root[data-theme="light"].spread .tab:nth-child(4){ --tc:#c99a00; }
+
+/* ---------- frames: flat, coloured, with a sunburst corner ---------- */
+html.spread .box, html.spread .gpanel, html.spread .wpanel, html.spread .filters, html.spread .legend, html.spread footer, html.spread .mapbox{
+  box-shadow:none !important; border:3px solid var(--fr, var(--accent, var(--yel))); border-radius:0;
+  background-color:var(--panel);
+  background-image:repeating-conic-gradient(from 270deg at 100% 0, var(--ray, var(--fr, var(--accent, var(--yel)))) 0 3.4deg, transparent 3.4deg 9deg);
+  background-size:96px 46px; background-position:top right; background-repeat:no-repeat;
+}
+html.spread .gpanel{ --fr:var(--accent, #ff2a55); --ray:#19d3f5; }
+html.spread .wpanel{ --fr:var(--accent, #ff8a2a); --ray:#a46bff; }
+html.spread .filters{ --fr:#19d3f5; --ray:#ff8a2a; }
+html.spread .legend, html.spread footer{ --fr:var(--line); background-image:none; }
+html.spread .mapbox{ --fr:#ffe066; background-image:none; }
+html.spread .sheet .box:nth-child(1){ --fr:#ffe066; --ray:#4c7dff; } html.spread .sheet .box:nth-child(2){ --fr:#ff5fa8; --ray:#b6ff3b; }
+html.spread .sheet .box:nth-child(3){ --fr:#19d3f5; --ray:#ffe066; } html.spread .sheet .box:nth-child(4){ --fr:#b6ff3b; --ray:#ff2a55; }
+html.spread .labbox{ --fr:#a46bff; --ray:#2ff0c8; }
+html.spread .sheet .box::after, html.spread .sheet .box::before{ display:none; }
+
+/* cards keep their own colour (--nc) as a top bar and thin frame */
+html.spread .gcard, html.spread .card{ box-shadow:none !important; border:2px solid color-mix(in srgb, var(--ink) 55%, transparent); border-top:6px solid var(--nc, var(--ink)); background:var(--card); background-image:none !important; border-radius:0; }
+html.spread .gcard:hover, html.spread .grid .card:hover{ transform:translateY(-3px); border-color:var(--nc); }
+html.spread .gcard.on{ background:var(--nc) !important; border-color:var(--nc); }
+html.spread .gcard.on h3, html.spread .gcard.on .teaser, html.spread .gcard.on .gmark{ color:#071026 !important; }
+html.spread .gcard.on::before{ background:#071026; }
+html.spread .poster{ box-shadow:none !important; border:3px solid var(--ink); }
+html.spread .poster{ --display:'Bungee','Impact','Arial Black',sans-serif; --font:'Chakra Petch','Trebuchet MS',sans-serif; }
+html.spread .poster *{ text-transform:none; }
+html.spread .wsec, html.spread .wsec p, html.spread .wsec td, html.spread .gsec p{ color:var(--ink); }
+html.spread .wsec th{ color:var(--dim); }
+html.spread .poster:hover{ transform:translateY(-3px); }
+
+/* ---------- type ---------- */
+html.spread h1, html.spread h2, html.spread h3, html.spread h4, html.spread .gsec h2, html.spread .wsec h2, html.spread .box > h3, html.spread .card h3{
+  font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:.01em; text-shadow:none !important; }
+html.spread .gsec h2, html.spread .wsec h2{ font-size:clamp(22px, 1.3vw + 12px, 32px); color:var(--accent, var(--nc, var(--mag))); padding-bottom:10px; border-bottom:2.5px solid currentColor; margin-right:104px; }
+html.spread .box > h3{ color:var(--fr); font-size:clamp(18px, .8vw + 12px, 24px); }
+html.spread .panel p, html.spread .gsec p, html.spread .wsec p, html.spread .card p, html.spread .mech, html.spread .flavor, html.spread .fx, html.spread footer p, html.spread .pop{ text-align:justify; hyphens:auto; }
+html.spread .gsec, html.spread .wsec, html.spread .panel{ font-size:clamp(15px, .3vw + 12.5px, 17.5px); line-height:1.55; }
+html.spread b, html.spread strong{ font-weight:700; }
+
+/* ---------- controls ---------- */
+html.spread .btn{ box-shadow:none !important; border:2px solid var(--ink); background:transparent; color:var(--ink); font-family:var(--font); font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-size:13.5px; border-radius:0; }
+html.spread .btn:hover{ background:color-mix(in srgb, var(--ink) 12%, transparent); }
+html.spread .btn.go{ background:var(--acid); border-color:var(--acid); color:#071026; }
+html.spread .chip, html.spread .lchip, html.spread .strow, html.spread .tile{ box-shadow:none !important; border-radius:0; }
+html.spread .chip{ border:1.5px solid var(--line); background:transparent; }
+html.spread input[type=text], html.spread input[type=search], html.spread select, html.spread textarea{ background:var(--well) !important; color:var(--ink) !important; border:1.5px solid var(--line) !important; border-radius:0; box-shadow:none !important; font-family:var(--font); }
+html.spread input:focus, html.spread select:focus, html.spread textarea:focus{ outline:2px solid var(--cyan); outline-offset:1px; }
+html.spread .pop{ background:var(--panel2); color:var(--ink); border:2.5px solid var(--yel); box-shadow:none; }
+html.spread ::selection{ background:var(--mag); color:#fff; }
+
+/* the in-page sheet preview */
+html.spread .sheetview img{ box-shadow:none; border:3px solid var(--ink); }
+
+/* phones */
+@media (max-width:720px){
+  html.spread .mspread{ max-width:100%; }
+  html.spread .mburst{ width:62vw; right:-70px; top:-60px; opacity:.85; }
+  html.spread .themesw{ position:relative; top:auto; right:auto; justify-content:flex-end; margin-bottom:10px; }
+  html.spread .mastcollapse{ position:relative; top:auto; right:auto; margin-top:14px; }
+  html.spread .tabs{ padding-top:0; gap:10px; }
+  html.spread .tabs::before, html.spread .tab::before{ display:none; }
+  html.spread .gsec h2, html.spread .wsec h2{ margin-right:0; }
+}
+
+
+/* pull quotes become a ruled lead line, as in the spreads */
+html.spread .quote{ background:color-mix(in srgb, var(--accent, var(--yel)) 10%, transparent) !important; color:var(--ink) !important; border:0; border-left:6px solid var(--accent, var(--yel)); box-shadow:none !important; font-family:var(--display); font-size:clamp(17px, .5vw + 14px, 21px); padding:10px 16px; text-align:left !important; }
+html.spread .mkick, html.spread .mtitle, html.spread .mlegend{ text-align:left !important; }
+html.spread .card *, html.spread .gcard *{ text-shadow:none !important; }
+:root[data-theme="light"]{ --yel:#e9b100; --cap:#fff3c4; }
+:root[data-theme="dark"]{ --cap:#ffe066; }
 </style>
 </head>
 <body>
@@ -1032,7 +1169,7 @@ html.home .dock,html.home footer,html.home .mastcollapse{display:none !important
 <div class="wrap">
 
 <header class="mast">
-  <div class="themesw" role="group" aria-label="Color scheme"><button type="button" data-th="ink" aria-pressed="false">Ink</button><button type="button" data-th="grunge" aria-pressed="true">Grunge</button><button type="button" data-th="pop" aria-pressed="false">Bubblegum</button></div>
+  <div class="themesw" role="group" aria-label="Color scheme"><button type="button" data-th="light" aria-pressed="false">Light</button><button type="button" data-th="dark" aria-pressed="true">Dark</button></div>
   <svg class="th-pop" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Torn poster bands of pink, yellow and cyan behind cobalt highland ridges, the black Obelisk bursting with light">
     <defs><filter id="graink" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.3"/></filter></defs>
     <polygon points="0,280 0,-9.3 30,-14.1 60,-9.8 90,-3.1 120,-14.4 150,-4.1 180,-9.3 210,-8.1 240,-3.1 270,-9.0 300,-7.1 330,-4.3 360,0.1 390,-8.6 420,-1.4 450,-2.9 480,-3.6 510,-6.6 540,-7.1 570,-10.9 600,-9.6 630,-10.1 660,-0.5 690,-7.0 720,-8.0 750,-8.8 780,2.0 810,2.7 840,0.2 870,-4.9 900,-5.2 930,-4.2 960,-1.6 990,-5.6 1020,-1.2 1050,-3.5 1080,6.5 1110,7.0 1140,1.3 1170,-2.7 1200,7.7 1200,280" fill="#ffd60a"/><polygon points="0,280 0,44.0 30,38.8 60,43.9 90,45.0 120,45.1 150,40.7 180,44.7 210,37.5 240,40.9 270,38.2 300,42.3 330,37.1 360,36.6 390,40.3 420,39.1 450,43.8 480,42.8 510,45.6 540,44.1 570,44.7 600,46.7 630,39.7 660,38.5 690,47.5 720,35.6 750,43.4 780,42.1 810,33.4 840,44.3 870,44.9 900,40.9 930,42.2 960,43.1 990,33.4 1020,38.6 1050,38.1 1080,42.5 1110,41.8 1140,41.9 1170,38.3 1200,42.4 1200,280" fill="#ff3d9a"/><polygon points="0,280 0,104.7 30,98.4 60,95.9 90,97.5 120,100.9 150,97.6 180,108.0 210,104.4 240,105.5 270,105.7 300,106.7 330,104.3 360,97.7 390,109.0 420,108.5 450,105.3 480,106.0 510,108.0 540,99.9 570,109.5 600,102.9 630,100.7 660,103.5 690,110.3 720,103.1 750,110.8 780,114.4 810,107.8 840,106.5 870,108.1 900,111.2 930,112.5 960,110.7 990,111.2 1020,103.5 1050,104.7 1080,106.5 1110,113.5 1140,107.6 1170,111.5 1200,104.0 1200,280" fill="#2ec4f1"/><polygon points="0,280 0,154.8 30,159.9 60,159.6 90,158.9 120,153.0 150,155.6 180,154.3 210,153.8 240,148.4 270,158.8 300,148.5 330,158.9 360,157.8 390,144.4 420,150.0 450,154.6 480,156.1 510,148.3 540,145.3 570,143.9 600,153.7 630,142.9 660,147.5 690,140.9 720,145.7 750,151.2 780,139.1 810,148.2 840,143.4 870,148.1 900,145.0 930,137.9 960,146.7 990,140.4 1020,133.4 1050,132.6 1080,138.9 1110,137.8 1140,135.2 1170,132.4 1200,134.7 1200,280" fill="#ffd60a"/><polygon points="0,280 0,218.8 30,206.8 60,217.1 90,218.1 120,207.8 150,218.9 180,215.7 210,218.1 240,209.3 270,210.2 300,210.3 330,218.6 360,212.6 390,209.2 420,209.9 450,207.5 480,204.1 510,204.7 540,214.7 570,206.8 600,215.7 630,205.9 660,205.9 690,209.1 720,204.4 750,206.7 780,214.6 810,213.4 840,212.2 870,209.4 900,213.2 930,213.3 960,207.6 990,209.8 1020,200.2 1050,209.5 1080,205.4 1110,209.4 1140,207.6 1170,202.4 1200,198.9 1200,280" fill="#ff9966"/><polygon points="964.0,118.0 914.6,130.5 953.7,163.1 903.8,152.9 924.8,199.3 884.3,168.5 883.1,219.4 860.0,174.0 836.9,219.4 835.7,168.5 795.2,199.3 816.2,152.9 766.3,163.1 805.4,130.5 756.0,118.0 805.4,105.5 766.3,72.9 816.2,83.1 795.2,36.7 835.7,67.5 836.9,16.6 860.0,62.0 883.1,16.6 884.3,67.5 924.8,36.7 903.8,83.1 953.7,72.9 914.6,105.5" fill="#ffd60a" stroke="#000" stroke-width="5"/>
@@ -1076,6 +1213,13 @@ html.home .dock,html.home footer,html.home .mastcollapse{display:none !important
   </svg>
   <div class="mast-text">
     <h1>The Anarchy! <span>of Zomia</span></h1>
+  </div>
+  <svg class="mburst" viewBox="0 0 460 460" aria-hidden="true"><defs><radialGradient id="mbg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".38" stop-color="#b0306e"/><stop offset="1" stop-color="#1c2f6e"/></radialGradient></defs><polygon points="380.0,230.0 317.4,240.6 386.3,268.5 303.9,258.0 382.3,309.9 287.6,269.8 367.0,351.4 300.3,309.3 340.2,389.7 275.1,315.9 302.7,421.7 251.1,315.4 256.0,444.4 230.0,309.0 211.9,378.9 213.2,298.0 172.9,380.5 180.7,323.9 132.3,371.6 165.7,302.6 93.0,351.4 157.6,280.0 58.2,320.2 156.1,258.0 31.0,279.1 160.5,238.4 14.0,230.0 124.8,217.2 84.4,194.1 139.3,195.6 87.4,155.2 157.6,180.0 101.3,115.9 177.6,170.9 126.0,79.4 197.5,168.0 161.2,48.6 204.6,127.1 205.3,26.5 230.0,133.0 256.0,15.6 251.1,144.6 283.2,89.7 266.7,160.0 321.5,97.5 276.4,177.6 358.7,115.9 317.2,169.8 392.0,145.0 320.7,195.6 418.4,183.6 317.4,219.4" fill="url(#mbg)" stroke="#000" stroke-width="4" stroke-linejoin="miter"/></svg>
+  <div class="mspread">
+    <p class="mkick">Zomiapedia · The free archive of the highlands</p>
+    <p class="mtitle" role="heading" aria-level="1">The Anarchy! <span>of Zomia</span></p>
+    <p class="mdef"><b>Zomia</b> <i>n.</i> A highland macroregion of twelve Regions, bound by leylines to a single obsidian Obelisk and kept by seven self-governing Anarchons; the setting of this game.</p>
+    <div class="mlegend"><span style="--c:#ff2a55"><b>Upper Line</b> rules and sheet</span><span style="--c:#4c7dff"><b>Middle Line</b> the world</span><span style="--c:#1fe37c"><b>Lower Line</b> techniques</span></div>
   </div>
   <button type="button" class="btn mastcollapse" id="collapseAll" aria-label="Collapse everything and return to the poster"><span>Collapse all</span></button>
 </header>
@@ -2240,11 +2384,11 @@ function renderCodex(){
 
 /* ---------------- guidebook, tabs, start ---------------- */
 function setupTheme(){
-  let t = 'grunge'; try{ t = localStorage.getItem('zomia-scheme-v3') || 'grunge'; }catch(e){}
-  const set = v => { document.documentElement.dataset.theme = v;
+  let t = 'dark'; try{ t = localStorage.getItem('zomia-scheme-v4') || 'dark'; }catch(e){}
+  const set = v => { document.documentElement.dataset.theme = v; document.documentElement.classList.add('spread');
     document.querySelectorAll('.themesw button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.th===v))); };
-  set(['grunge','pop','ink'].includes(t) ? t : 'grunge');
-  document.querySelector('.themesw').addEventListener('click', e=>{ const b = e.target.closest('[data-th]'); if(!b) return; set(b.dataset.th); try{ localStorage.setItem('zomia-scheme-v3', b.dataset.th); }catch(err){} });
+  set(['light','dark'].includes(t) ? t : 'dark');
+  document.querySelector('.themesw').addEventListener('click', e=>{ const b = e.target.closest('[data-th]'); if(!b) return; set(b.dataset.th); try{ localStorage.setItem('zomia-scheme-v4', b.dataset.th); }catch(err){} });
 }
 let gOpen = -1;
 function setupGuide(){
