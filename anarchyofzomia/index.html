@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="intro-on spread" data-theme="dark">
+<html lang="en" class="intro-on spread" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2196,9 +2196,16 @@ function cLines(x, text, maxW){ const words = String(text||'').split(/\s+/).filt
 async function drawSheet(){
   try{ if(document.fonts){ await Promise.all([document.fonts.load('700 30px "News Cycle"'), document.fonts.load('30px "News Cycle"')]); await document.fonts.ready; } }catch(e){}
   const F = "'News Cycle', 'Arial Narrow', sans-serif", W = 1920, H = 1080, M = 48;
-  const P = { bg:'#050f26', ink:'#f3ead8', dim:'#a99fc0', up:'#ff2a55', mid:'#2f6bff', low:'#1fe37c', rail:'#ffb800',
-    b1:'#fff07a', b2:'#ff5fa8', b3:'#19d3f5', b4:'#b6ff3b', Break:'#ff6a3d', Mend:'#a46bff', Guard:'#2ff0c8',
-    harmony:'#7dffb0', dissonance:'#ffd23f', antagonism:'#ff4d4d', paradox:'#e040ff' };
+  const LIGHT = document.documentElement.dataset.theme !== 'dark';
+  const P = LIGHT
+    ? { bg:'#f6f1e4', ink:'#141a2e', dim:'#5c5670', up:'#e0123f', mid:'#1f56e0', low:'#0f9e52', rail:'#e09a00',
+        b1:'#c98a00', b2:'#d4247a', b3:'#0a8fb8', b4:'#5a9a00', Break:'#d9481c', Mend:'#7a3ee0', Guard:'#0e9e86',
+        harmony:'#5fe39a', dissonance:'#ffd23f', antagonism:'#ff6b6b', paradox:'#e86bff',
+        sky:['#fbf6ea', '#f1eee4', '#e6f1e8'], dots:'rgba(20,26,46,.07)', burst:['#ffb35c', '#ff6a8e', '#f6f1e4'], well:'#e4ddcb', panel:'rgba(255,253,246,.86)', card:'rgba(255,255,255,.92)', shade:'rgba(255,255,255,.55)' }
+    : { bg:'#050f26', ink:'#f3ead8', dim:'#a99fc0', up:'#ff2a55', mid:'#2f6bff', low:'#1fe37c', rail:'#ffb800',
+        b1:'#fff07a', b2:'#ff5fa8', b3:'#19d3f5', b4:'#b6ff3b', Break:'#ff6a3d', Mend:'#a46bff', Guard:'#2ff0c8',
+        harmony:'#7dffb0', dissonance:'#ffd23f', antagonism:'#ff4d4d', paradox:'#e040ff',
+        sky:['#050d24', '#04142a', '#03221a'], dots:'rgba(255,255,255,.045)', burst:['#ff9a3c', '#b0306e', '#1c2f6e'], well:'#071026', panel:'rgba(2,8,20,.66)', card:'rgba(2,8,18,.88)', shade:'rgba(0,0,0,.35)' };
   const d0 = D(), L = ley(), T3 = titlesFor(L, S.body, S.mind, S.role), title = (S.title || T3[0] || 'Anarchist');
   const tk = S.slots.filter(k=>k && TECH[k]).map(k=>TECH[k]);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
@@ -2214,10 +2221,10 @@ async function drawSheet(){
     let cx = l; words.forEach(wd => { x.fillText(wd, cx, t); cx += x.measureText(wd).width + gap; }); };
 
   /* backdrop: night violet, halftone dots, faint streaks, and the obelisk burst in the top right */
-  { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#050d24'); g.addColorStop(.55, '#04142a'); g.addColorStop(1, '#03221a'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
-  x.fillStyle = 'rgba(255,255,255,.045)'; for(let yy=0; yy<H; yy+=10) for(let xx=(yy/10)%2*5; xx<W; xx+=10) x.fillRect(xx, yy, 1.8, 1.8);
+  { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, P.sky[0]); g.addColorStop(.55, P.sky[1]); g.addColorStop(1, P.sky[2]); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  x.fillStyle = P.dots; for(let yy=0; yy<H; yy+=10) for(let xx=(yy/10)%2*5; xx<W; xx+=10) x.fillRect(xx, yy, 1.8, 1.8);
   x.save(); x.globalAlpha = .07; x.strokeStyle = P.ink; x.lineWidth = 2; for(let i=0;i<14;i++){ const sx = 200 + i*137; x.beginPath(); x.moveTo(sx, H); x.lineTo(sx + 520, 0); x.stroke(); } x.restore();
-  { const cx = W - 120, cy = 40, n = 26; const g = x.createRadialGradient(cx, cy, 10, cx, cy, 300); g.addColorStop(0, '#ff9a3c'); g.addColorStop(.35, '#b0306e'); g.addColorStop(1, '#1c2f6e');
+  { const cx = W - 120, cy = 40, n = 26; const g = x.createRadialGradient(cx, cy, 10, cx, cy, 300); g.addColorStop(0, P.burst[0]); g.addColorStop(.35, P.burst[1]); g.addColorStop(1, P.burst[2]);
     x.beginPath(); for(let i=0;i<n*2;i++){ const r = i%2 ? 110 + (i*37%5)*14 : 250 + (i*53%7)*22, a = i/(n*2)*Math.PI*2; x.lineTo(cx + Math.cos(a)*r, cy + Math.sin(a)*r); } x.closePath();
     x.fillStyle = g; x.fill(); x.lineWidth = 4; x.strokeStyle = '#000'; x.stroke(); }
 
@@ -2242,9 +2249,9 @@ async function drawSheet(){
   const station = (n, cx, y) => { x.fillStyle = P.ink; x.beginPath(); x.arc(cx, y, 24, 0, Math.PI*2); x.fill(); x.fillStyle = P.bg; x.beginPath(); x.arc(cx, y, 18.5, 0, Math.PI*2); x.fill(); txt(n, cx, y + 7.5, 20, P.ink, true, 'center'); };
 
   /* a box in the spread style: tinted fill, coloured frame, a title bar with a sunburst block */
-  const sun = (l, t, w, h, col) => { x.save(); x.beginPath(); x.rect(l, t, w, h); x.clip(); x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(l, t, w, h);
+  const sun = (l, t, w, h, col) => { x.save(); x.beginPath(); x.rect(l, t, w, h); x.clip(); x.fillStyle = P.shade; x.fillRect(l, t, w, h);
     x.strokeStyle = col; x.lineWidth = 3; const cx = l + w/2, cy = t + h + 6; for(let i=0;i<=16;i++){ const a = Math.PI + i/16*Math.PI; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a)*w, cy + Math.sin(a)*w); x.stroke(); } x.restore(); };
-  const box = (l, t, w, h, col, ray, label) => { x.fillStyle = col + '14'; x.fillRect(l, t, w, h); x.fillStyle = 'rgba(2,8,20,.66)'; x.fillRect(l, t, w, h);
+  const box = (l, t, w, h, col, ray, label) => { x.fillStyle = col + '14'; x.fillRect(l, t, w, h); x.fillStyle = P.panel; x.fillRect(l, t, w, h);
     x.lineWidth = 4; x.strokeStyle = col; x.strokeRect(l, t, w, h); x.beginPath(); x.moveTo(l, t + 46); x.lineTo(l + w, t + 46); x.lineWidth = 2.5; x.stroke();
     sun(l + w - 96, t + 2, 94, 42, ray); x.strokeStyle = col; x.lineWidth = 2.5; x.beginPath(); x.moveTo(l + w - 96, t); x.lineTo(l + w - 96, t + 46); x.stroke();
     txt(label, l + 18, t + 34, 29, col, true); };
@@ -2254,7 +2261,7 @@ async function drawSheet(){
   /* 01 IDENTITY */
   const B1 = {l: M, t: 214, w: COLR - M, h: 242}; station('01', 84, Y1); box(B1.l, B1.t, B1.w, B1.h, P.b1, P.mid, 'IDENTITY');
   { const PS = 132, PL = B1.l + 16, PT = B1.t + 60;
-    x.fillStyle = '#071026'; x.fillRect(PL, PT, PS, PS);
+    x.fillStyle = P.well; x.fillRect(PL, PT, PS, PS);
     if(S.portrait){ const im = await new Promise(r=>{ const i = new Image(); i.onload = ()=>r(i); i.onerror = ()=>r(null); i.src = S.portrait; }); if(im) x.drawImage(im, PL, PT, PS, PS); }
     else txt('?', PL + PS/2, PT + PS/2 + 30, 86, P.dim, true, 'center');
     x.lineWidth = 3; x.strokeStyle = P.ink; x.strokeRect(PL, PT, PS, PS);
@@ -2281,7 +2288,7 @@ async function drawSheet(){
       ['RILRU', S.mind+'  (+'+d0.mMod+')', S.mind/15, '#3fe0ff'], ['MIND HP', d0.mCur+' / '+d0.mMax, d0.mCur/d0.mMax, '#5b7cff'], ['POINTS', (S.body+S.mind)+' / '+d0.pool, (S.body+S.mind)/d0.pool, '#c8ff5a']];
     const gw = (B2.w - 32 - 2*12)/3;
     bars.forEach((b, i)=>{ const l = B2.l + 16 + (i%3)*(gw + 12), t = B2.t + 60 + Math.floor(i/3)*36;
-      x.fillStyle = '#071026'; x.fillRect(l, t, gw, 28); x.fillStyle = b[3]; x.fillRect(l, t, Math.max(0, Math.min(1, b[2]))*gw, 28);
+      x.fillStyle = P.well; x.fillRect(l, t, gw, 28); x.fillStyle = b[3]; x.fillRect(l, t, Math.max(0, Math.min(1, b[2]))*gw, 28);
       x.lineWidth = 2.5; x.strokeStyle = '#000'; x.strokeRect(l, t, gw, 28);
       font(15, true); x.lineWidth = 3; x.strokeStyle = '#000'; x.fillStyle = '#fff'; x.strokeText(b[0], l + 9, t + 20); x.fillText(b[0], l + 9, t + 20);
       x.textAlign = 'right'; x.strokeText(b[1], l + gw - 9, t + 20); x.fillText(b[1], l + gw - 9, t + 20); x.textAlign = 'left'; });
@@ -2313,7 +2320,7 @@ async function drawSheet(){
     if(!plans.length) txt('Open slots. Fill them on the Anarchist Sheet.', B3.l + 18, B3.t + 90, 20, P.dim, true);
     let ry = B3.t + 62;
     rowsH.forEach((rh, r)=>{ for(let k=0;k<cols;k++){ const p = plans[r*cols + k]; if(!p) continue; const t = p.t, l = B3.l + 16 + k*(CW + GX), Fz = p.f, tc = P[t.ty];
-        x.fillStyle = 'rgba(2,8,18,.88)'; x.fillRect(l, ry, CW, rh); x.fillStyle = cvar(AN[t.an][2]); x.fillRect(l, ry, CW, 6);
+        x.fillStyle = P.card; x.fillRect(l, ry, CW, rh); x.fillStyle = cvar(AN[t.an][2]); x.fillRect(l, ry, CW, 6);
         x.lineWidth = 2; x.strokeStyle = P.ink + '99'; x.strokeRect(l, ry, CW, rh);
         const cx = l + PX; let yy = ry + 10 + Math.round(Fz*1.25);
         fit(t.k.toUpperCase(), TW - 96, Math.round(Fz*1.3), 10, true); x.fillStyle = P.ink; x.fillText(t.k.toUpperCase(), cx, yy);
@@ -2453,11 +2460,11 @@ function renderCodex(){
 
 /* ---------------- guidebook, tabs, start ---------------- */
 function setupTheme(){
-  let t = 'dark'; try{ t = localStorage.getItem('zomia-scheme-v4') || 'dark'; }catch(e){}
+  let t = 'light'; try{ t = localStorage.getItem('zomia-scheme-v5') || 'light'; }catch(e){}
   const set = v => { document.documentElement.dataset.theme = v; document.documentElement.classList.add('spread');
     document.querySelectorAll('.themesw button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.th===v))); };
-  set(['light','dark'].includes(t) ? t : 'dark');
-  document.querySelector('.themesw').addEventListener('click', e=>{ const b = e.target.closest('[data-th]'); if(!b) return; set(b.dataset.th); try{ localStorage.setItem('zomia-scheme-v4', b.dataset.th); }catch(err){} });
+  set(['light','dark'].includes(t) ? t : 'light');
+  document.querySelector('.themesw').addEventListener('click', e=>{ const b = e.target.closest('[data-th]'); if(!b) return; set(b.dataset.th); try{ localStorage.setItem('zomia-scheme-v5', b.dataset.th); }catch(err){} });
 }
 let gOpen = -1;
 function setupGuide(){
